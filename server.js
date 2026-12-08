@@ -1,3 +1,4 @@
+require('dotenv').config();
 var express = require('express');
 var app = express();
 var path = require('path');
@@ -8,12 +9,15 @@ var session = require('express-session');
 var mongodb = require('mongodb');
 var ObjectId = require('mongodb').ObjectID;
 var MongoClient = require('mongodb').MongoClient;
-var MongoStore = require('connect-mongo')(session);
+var MongoStore = require('connect-mongo');
 var url = process.env.MONGOLAB_URI || process.env.MONGODB_URI;
 app.use(bodyParser.urlencoded({extended: true})); 
 app.use(bodyParser.json());
 app.use(express.static(__dirname + '/dist')); 
-app.use(session({secret: process.env.SESSIONS_SECRET, resave: false, saveUninitialized: false, store: new MongoStore({url: url,  collection: 'sessions'})}));
+app.use(session({secret: process.env.SESSIONS_SECRET, resave: false, saveUninitialized: false, store: MongoStore.create({
+    mongoUrl: url,
+    collectionName: 'sessions'
+})}));
 
 app.get('/', (req, res) => {
     console.log('/home '+ req.session.id);
