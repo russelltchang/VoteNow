@@ -2,7 +2,7 @@
 
 VoteNow is my solution to a freeCodeCamp full stack project challenge, Build a Voting app. It allows users to browse existing polls and to sign up and login to vote or create new polls. The app's responsive design delivers a clear and professional layout when accessed from all type of devices.
 
-See it in action: https://mighty-retreat-37311.herokuapp.com/.
+See it in action: [votenow-q52i.onrender.com/](https://votenow-q52i.onrender.com/)
 
 ## Required user stories:
 * As an authenticated user, I can keep my polls and come back later to access them.
